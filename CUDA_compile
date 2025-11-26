@@ -1,0 +1,59 @@
+int main() {
+    std::string filename = "/home/doyeon/Desktop/Classes/Fall_2023/CS_759/Final_project/Si18O29.cif"; // Replace with your file path
+    std::string targetLine = " _atom_site_occupancy"; // Replace with the line to start after
+    std::string len_tag =  "_cell_length";
+    std::string angle_tag = "_cell_angle";
+
+    auto [atoms_position, atoms, lat_vec, ang_vec] = read_cif(filename, targetLine, len_tag, angle_tag);
+
+    // Print each word
+
+    for (float position : atoms_position) {
+        std::cout << position << " ";
+    }
+
+
+    for (float position : lat_vec) {
+        std::cout << position << " ";
+    }
+    std::cout << std::endl;
+
+    for (float position : ang_vec) {
+        std::cout << position << " ";
+    }
+    std::cout << std::endl;
+
+    for (const std::string& word : atoms) {
+        std::cout << word << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
+
+
+
+g++ -o test_cif readcif.cpp
+
+
+
+nvcc frac2cart.cu read_cif.cpp FracToCart.cpp -o test_gpu
+
+
+nvcc frac2cart.cu read_cif.cpp FracToCart.cpp -o test_gpu
+
+
+
+
+nvcc frac2cart.cu read_cif.cpp FracToCart.cpp matMatMultKernel.cu calculate_distances.cu -o test_gpu
+
+
+0.340768 ms
+Time taken by convolve function: 0.496 milliseconds
+
+Time taken: 554.6733020019019 ms
+Time taken: 1.5666719991713762 ms
+
+
+
+
